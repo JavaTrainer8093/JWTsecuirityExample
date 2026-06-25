@@ -6,6 +6,8 @@ import com.mail.send.jwtsecuirityexample.dto.RegisterRequest;
 import com.mail.send.jwtsecuirityexample.entity.Role;
 import com.mail.send.jwtsecuirityexample.entity.User;
 import com.mail.send.jwtsecuirityexample.repository.UserRepository;
+import com.mail.send.jwtsecuirityexample.security.CustomUserDetails;
+import com.mail.send.jwtsecuirityexample.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +21,7 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     public String register(RegisterRequest request) {
         if (userRepository.findByUsername(request.getUsername()).isPresent()) {
@@ -54,8 +57,7 @@ public class AuthService {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // TODO: Generate JWT token in STEP 18
-        String token = "dummy-token";
+        String token = jwtService.generateToken(new CustomUserDetails(user));
 
         return AuthResponse.builder()
                 .token(token)
