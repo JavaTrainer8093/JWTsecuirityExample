@@ -1,0 +1,235 @@
+
+Create a complete mini project using Java, Spring Boot, Spring Security, JWT, JPA, and MySQL.
+
+Project Name:
+Auth Service with JWT Authentication
+
+Goal:
+Build a complete authentication and authorization system from scratch and teach implementation step by step using project flow only.
+
+Important Rules:
+1. Teach in exact implementation order.
+2. Focus on project building flow.
+3. For each step explain:
+   - Why this step is needed
+   - What problem it solves
+   - Code implementation
+   - Internal flow
+4. Do not jump ahead.
+5. After each step stop and wait for confirmation.
+
+Project Requirements:
+- User Registration
+- Login
+- Password Encryption
+- JWT Token Generation
+- JWT Validation
+- Authentication Filter
+- Role-Based Authorization
+- Protected APIs
+
+Teach in this exact project flow:
+
+STEP 1: Create Spring Boot Project
+- Add dependencies:
+  - spring-boot-starter-web
+  - spring-boot-starter-security
+  - spring-boot-starter-data-jpa
+  - mysql driver
+  - lombok
+  - jjwt
+
+STEP 2: Configure application.properties
+- Database config
+- JWT secret
+- JWT expiration
+
+STEP 3: Create Package Structure
+- controller
+- service
+- repository
+- entity
+- dto
+- config
+- security
+
+STEP 4: Create Role Enum
+Example:
+- USER
+- ADMIN
+
+STEP 5: Create User Entity
+Fields:
+- id
+- username
+- email
+- password
+- role
+
+Explain why each field is needed.
+
+STEP 6: Create Repository
+- UserRepository
+
+Methods:
+- findByUsername()
+- findByEmail()
+
+STEP 7: Create DTO Classes
+- RegisterRequest
+- LoginRequest
+- AuthResponse
+
+STEP 8: Create Password Encoder Bean
+Use:
+- BCryptPasswordEncoder
+
+Explain hashing.
+
+STEP 9: Create Registration API
+Flow:
+- Receive user data
+- Validate
+- Encode password
+- Save to DB
+
+Endpoint:
+POST /auth/register
+
+STEP 10: Test Registration in Postman
+
+Verify:
+- User stored in DB
+- Password encrypted
+
+STEP 11: Understand Spring Security Internal Flow
+Explain:
+Request
+→ Filter Chain
+→ Authentication
+→ Authorization
+→ Controller
+
+STEP 12: Create UserDetails Implementation
+Create:
+- CustomUserDetails
+
+STEP 13: Create UserDetailsService
+Create:
+- CustomUserDetailsService
+
+Load user from DB.
+
+STEP 14: Create AuthenticationProvider
+
+STEP 15: Create AuthenticationManager
+
+Explain why needed.
+
+STEP 16: Create Login API
+Endpoint:
+POST /auth/login
+
+Flow:
+- username/password
+- authenticate
+- generate token
+
+STEP 17: Understand JWT
+Explain:
+header.payload.signature
+
+Explain:
+- claims
+- subject
+- expiry
+- signature
+
+STEP 18: Create JwtService
+
+Methods:
+- generateToken()
+- extractUsername()
+- validateToken()
+
+STEP 19: Generate JWT After Login
+Return token in response.
+
+STEP 20: Test Login in Postman
+
+Verify:
+- JWT generated
+
+STEP 21: Create JWT Authentication Filter
+Class:
+JwtAuthenticationFilter
+
+Extend:
+OncePerRequestFilter
+
+Flow:
+1. Request enters
+2. Read Authorization header
+3. Extract Bearer token
+4. Validate token
+5. Extract username
+6. Load user
+7. Set authentication
+
+STEP 22: Configure SecurityConfig
+- Disable csrf
+- Stateless session
+- Public routes
+- Protected routes
+- Add JWT filter
+
+STEP 23: Create Protected API
+Example:
+GET /api/hello
+
+Protected endpoint.
+
+STEP 24: Test JWT Authentication
+
+Without token:
+401
+
+With valid token:
+200
+
+STEP 25: Add Role-Based Authorization
+USER → /api/user/**
+ADMIN → /api/admin/**
+
+STEP 26: Create Admin API
+Example:
+GET /api/admin/dashboard
+
+STEP 27: Test Authorization
+
+USER token accessing admin endpoint:
+403
+
+ADMIN token:
+200
+
+STEP 28: Explain Full End-to-End Flow
+
+Registration Flow
+Login Flow
+JWT Validation Flow
+Protected API Flow
+
+Show full request lifecycle.
+
+Final Goal:
+By end of project I should understand:
+- Spring Security flow
+- Authentication flow
+- JWT generation
+- JWT validation
+- Security filters
+- Authorization
+- Internal working of Spring Security
+
+Start from STEP 1.
